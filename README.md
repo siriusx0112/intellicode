@@ -21,4 +21,10 @@
 * Instead of list tree should be used for data storage
 * Represent directories as parent nodes and their contents as child nodes. 
 ### Implemnetation
-* Currently Working!
+*  Simple tree implementation using class```DirTree:``` having ```self.data``` and ```self.children``` list for each ```node```
+* Creating root node using ```root = DirTree(path.name)```
+* Traversing Directory using ```path.iter_dir()``` in ```traverse_dir()``` func.
+* Appending the path as child node in tree.
+* Checking if sub-directory using ```.is_dir()```.
+* If sub directory, recursively call ```traverse_dir()``` function.
+* Otherwise moves ahead with next item.
