@@ -1,4 +1,4 @@
-# intellicode
+# INTELLICODE
 * File Directory Structure Visualizer _[Current Focus]_
 * Codebase Analyzer
 
