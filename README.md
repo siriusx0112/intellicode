@@ -1,6 +1,7 @@
 # INTELLICODE
 * File Directory Structure Visualizer _[Current Focus]_
 * Codebase Analyzer
+* Dependeny Analyzer
 
 ## DATE: 14/12/2026
 
