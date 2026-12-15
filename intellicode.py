@@ -1,21 +1,5 @@
 from pathlib import Path
-from collections import deque
 
-#def traverse_dir(path, l):
-#    print(path.stem)
-#    for i in path.iterdir():
-#        l.append(i.name)
-#        if i.is_dir():
-#            nl = []
-#            traverse_dir(i, nl)
-#            l.append(nl)
-
-
-#path = Path(input("Enter the path: "))
-#l = []
-#traverse_dir(path, l)
-#for item in l:
-#    print(f"* {item}")
 
 #Directory Traversal and Storage
 def traverse_dir(path, root):
@@ -25,17 +9,31 @@ def traverse_dir(path, root):
         if p.is_dir():
             traverse_dir(p, n)
 
+
+#Tree Traversal
+def tree_traverse(root):
+    if root is None:
+        return
+    print(root.data)
+    for c in root.children:
+        tree_traverse(c)
+    
+
 #Directory Tree Creation Class
 class Node():
     def __init__(self, data):
         self.data = data
         self.children = []
 
+
 #User I/P
 path = Path(input("Enter the path : "))
+
 
 #Root Node creation
 root = Node(path.name)
 
+
 #FunctionCalling
 traverse_dir(path, root)
+tree_traverse(root)
