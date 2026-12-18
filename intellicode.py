@@ -4,26 +4,26 @@ from pathlib import Path
 #Directory Traversal and Storage
 def traverse_dir(path, root):
     for p in path.iterdir():
-        n = Node(p.name)
+        n = dir_tree(p.name)
         root.children.append(n)
         if p.is_dir():
             traverse_dir(p, n)
 
 
 #Tree Traversal
-def tree_traverse(root, count):
+def dir_tree_print(root, dir_level):
     if root is None:
         return
-    print("---" * count, end="")
+    print("---" * dir_level, end="")
     print(root.data)
     if root.children:
-        count += 1
-    for c in root.children:
-        tree_traverse(c, count)
+        dir_level += 1
+    for child in root.children:
+        dir_tree_print(child, dir_level)
     
 
 #Directory Tree Creation Class
-class Node():
+class dir_tree():
     def __init__(self, data):
         self.data = data
         self.children = []
@@ -34,10 +34,10 @@ path = Path(input("Enter the path : "))
 
 
 #Root Node creation
-root = Node(path.name)
+root = dir_tree(path.name)
 
-count = 0
+dir_level = 0
 
 #FunctionCalling
 traverse_dir(path, root)
-tree_traverse(root, count)
+dir_tree_print(root, dir_level)
