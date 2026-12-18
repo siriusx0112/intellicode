@@ -1,36 +1,43 @@
 from pathlib import Path
-from collections import deque
-
-#def traverse_dir(path, l):
-#    print(path.stem)
-#    for i in path.iterdir():
-#        l.append(i.name)
-#        if i.is_dir():
-#            nl = []
-#            traverse_dir(i, nl)
-#            l.append(nl)
 
 
-#path = Path(input("Enter the path: "))
-#l = []
-#traverse_dir(path, l)
-#for item in l:
-#    print(f"* {item}")
+#Directory Traversal and Storage
+def traverse_dir(path, root):
+    for p in path.iterdir():
+        n = Node(p.name)
+        root.children.append(n)
+        if p.is_dir():
+            traverse_dir(p, n)
 
-def traverse_dir(path):
-    prev = root = DirTree(path.name)
+
+#Tree Traversal
+def tree_traverse(root, count):
+    if root is None:
+        return
+    print("---" * count, end="")
     print(root.data)
-    for i in path.iterdir():
-        DirTree(i.name)
-        prev.children.append(DirTree(i.name))
-        if i.is_dir():
-            traverse_dir(i)
-    return root  
+    if root.children:
+        count += 1
+    for c in root.children:
+        tree_traverse(c, count)
+    
 
-class DirTree():
+#Directory Tree Creation Class
+class Node():
     def __init__(self, data):
         self.data = data
         self.children = []
-        
+
+
+#User I/P
 path = Path(input("Enter the path : "))
-root = traverse_dir(path)
+
+
+#Root Node creation
+root = Node(path.name)
+
+count = 0
+
+#FunctionCalling
+traverse_dir(path, root)
+tree_traverse(root, count)
