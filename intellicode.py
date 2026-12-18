@@ -11,12 +11,15 @@ def traverse_dir(path, root):
 
 
 #Tree Traversal
-def tree_traverse(root):
+def tree_traverse(root, count):
     if root is None:
         return
+    print("---" * count, end="")
     print(root.data)
+    if root.children:
+        count += 1
     for c in root.children:
-        tree_traverse(c)
+        tree_traverse(c, count)
     
 
 #Directory Tree Creation Class
@@ -33,7 +36,8 @@ path = Path(input("Enter the path : "))
 #Root Node creation
 root = Node(path.name)
 
+count = 0
 
 #FunctionCalling
 traverse_dir(path, root)
-tree_traverse(root)
+tree_traverse(root, count)
