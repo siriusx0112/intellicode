@@ -14,13 +14,17 @@ def traverse_dir(path, root):
 def dir_tree_print(root, dir_level):
     if root is None:
         return
-    print("---" * dir_level, end="")
+    if(dir_level >= 1):
+        if(dir_level > 1):
+            print("|", end="")
+        print("       " * (dir_level -1), end="")
+        print("|------", end="")
     print(root.data)
     if root.children:
         dir_level += 1
     for child in root.children:
         dir_tree_print(child, dir_level)
-    
+
 
 #Directory Tree Creation Class
 class dir_tree():
